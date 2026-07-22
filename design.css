@@ -1,0 +1,187 @@
+/*
+    このファイルで管理しているもの
+
+    ・画面全体の見た目
+    ・ボタンの見た目
+    ・キャラクター画像
+    ・ステータスゲージ
+    ・スマホ対応
+    ・ミニゲーム用デザイン
+*/
+
+/* 画面全体 */
+
+body {
+
+    /* 中央揃え */
+    text-align: center;
+
+    /* 全体の文字フォント */
+    font-family: sans-serif;
+
+    /* 昼夜背景画像設定 */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    /* 画面高さを確保 */
+    min-height: 100vh;
+}
+
+/* キャラクター画像 */
+
+#character img {
+
+    /* ドット絵を綺麗に表示 */
+    image-rendering: pixelated;
+
+    /* 元々残しているサイズ指定 */
+    font-size: 80px;
+}
+
+/* ステータスゲージ */
+
+/*体力ゲージ    緑色*/
+#healthBar {
+    accent-color: rgb(65, 222, 65);
+}
+
+/*ストレスゲージ    赤色*/
+#stressBar {
+    accent-color: rgb(190, 48, 48);
+}
+
+/*経験値ゲージ    黄色*/
+#expBar {
+    accent-color: rgb(255, 225, 0);
+}
+
+/*全ゲージ共通設定*/
+progress {
+
+    width: 250px;
+    height: 25px;
+
+    margin-bottom: 10px;
+}
+
+/* ボタン共通 */
+
+button {
+
+    margin: 5px;
+    padding: 10px;
+}
+
+/* ゲームオーバー画面 */
+
+#gameOverScreen {
+
+    margin-top: 100px;
+    color: red;
+    font-size: 30px;
+}
+
+#gameOverScreen button {
+
+    font-size: 18px;
+    padding: 10px 20px;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 768px) {
+
+    /*タイトルサイズ*/
+    h1 {
+        font-size: 28px;
+    }
+
+    /*ボタンサイズ    スマホで押しやすくする*/
+    button {
+
+        width: 80%;
+        max-width: 300px;
+
+        padding: 15px;
+        margin: 10px;
+
+        font-size: 20px;
+    }
+
+    /*キャラクター画像*/
+    #character img {
+
+        width: 200px;
+        height: auto;
+    }
+
+    /*ステータス文字*/
+    #status {
+        font-size: 20px;
+    }
+
+    /*生き物のセリフ*/
+    #message {
+
+        font-size: 22px;
+        font-weight: bold;
+    }
+}
+
+/* ご飯ミニゲーム */
+
+/*花をタップするエリア*/
+#feedGame {
+
+    position: relative;
+
+    width: 350px;
+    height: 350px;
+
+    margin: auto;
+    border: 2px solid black;
+}
+
+/*花画像*/
+#star {
+
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    cursor: pointer;
+
+    image-rendering: pixelated;    /* ドット絵用 */
+}
+
+/*花にマウスを乗せた時*/
+#star:hover {
+
+    transform: scale(1.1);
+}
+
+/* 睡眠ミニゲーム */
+
+/*睡眠ゲーム全体*/
+#sleepGame {
+
+    margin-top: 20px;
+}
+
+/*長押しする Zzz 画像*/
+#sleepButton {
+
+    width: 140px;
+    height: 140px;
+
+    cursor: pointer;
+    image-rendering: pixelated;    /* ドット絵表示 */
+}
+
+/*長押し中    少し縮める*/
+#sleepButton:active {
+
+    transform: scale(0.95);
+}

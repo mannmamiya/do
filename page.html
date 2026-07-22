@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">    <!-- 文字コード設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <!-- スマホ対応 -->
+
+    <title>たまごっちゲーム</title>    <!-- ブラウザタブに表示されるタイトル -->
+    <link rel="stylesheet" href="design.css">    <!-- CSS読み込み -->
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         タイトル画面
+         ゲーム開始前に表示される
+    ========================================= -->
+    <div id="titleScreen">
+
+        <h1>なんのたまご？</h1>    <!-- タイトル -->
+    
+        <div id="character">    <!-- タイトル画面用キャラクター表示 -->
+            <img src="picture/tamago.png" id="egg">
+        </div>
+
+        <!-- ゲーム説明 -->
+        <p>ある生き物をたまごから育てよう！</p>
+        <p>ゲームをやめたときはそのままの状態でセーブされているよ！</p>
+
+        <!-- 行動説明 -->
+        <p>ごはん：体力回復</p>
+        <p>ねる：ストレス軽減</p>
+
+        <!-- ゲーム開始 -->
+        <button onclick="startGame()">
+            プレイする！
+        </button>
+    </div>
+
+    <!-- ========================================
+         ゲーム画面
+         メイン画面
+    ========================================= -->
+    <div id="gameScreen" style="display: none;">
+
+    
+        <h1>たまご</h1>    <!-- 成長段階の名前表示 -->
+
+        <!-- 現在の生き物 -->
+        <div id="character">
+            <img src="picture/move_egg.gif" id="moveegg">
+        </div>
+
+        <div id="status">
+
+            <p>体力</p>    <!-- 体力 -->
+
+            <progress
+                id="healthBar"
+                value="100"
+                max="100">
+            </progress>
+
+            <span id="health">100</span>
+       
+            <p>ストレス</p>    <!-- ストレス -->
+
+            <progress
+                id="stressBar"
+                value="0"
+                max="100">
+            </progress>
+
+            <span id="stress">0</span>
+
+            <p>経験値</p>    <!-- 経験値 -->
+
+            <progress
+                id="expBar"
+                value="0"
+                max="500">
+            </progress>
+
+            <span id="exp">0</span>
+        </div>
+
+        <p id="message"></p>    <!-- 生き物のセリフ -->
+
+        <!-- ====================================
+             行動ボタン
+        ===================================== -->
+
+        <!-- ご飯ミニゲーム開始 -->
+        <button onclick="startFeedGame()">
+            ごはん
+        </button>
+
+        <!-- 睡眠ミニゲーム開始 -->
+        <button onclick="startSleepGame()">
+            ねる
+        </button>
+
+        <!-- ====================================
+             ご飯ミニゲーム
+             花を5回タップすると成功
+        ===================================== -->
+
+        <div id="feedGame" style="display:none;">
+        
+            <h2>🌸を5回タップしよう！</h2>    <!-- ミニゲーム説明 -->
+
+            <img id="star" src="picture/flower.png" onclick="tapStar()">    <!-- 花 -->
+
+            <p id="starCount">0 / 5</p>    <!-- 現在のタップ回数 -->
+
+        </div>
+
+        <!-- ====================================
+             睡眠ミニゲーム
+             Zzz画像を長押しすると成功
+        ===================================== -->
+
+        <div id="sleepGame" style="display:none;">
+
+            <h2>💤長押しして寝かせよう！</h2>    <!-- ミニゲーム説明 -->
+
+            <img id="sleepButton" src="picture/sleep.png">    <!-- 長押し対象 -->
+
+            <p id="sleepCount">0%</p>    <!-- 睡眠ゲージ -->
+
+        </div>
+    </div>
+
+    <!-- ========================================
+         ゲームオーバー画面
+    ========================================= -->
+
+    <div id="gameOverScreen" style="display: none;">
+
+        <h1>死んじゃった…</h1>
+
+        <!-- 死亡画像 -->
+        <div id="character">
+            <img src="picture/death.png" id="death">
+        </div>
+
+        <p>もう一度プレイしますか？</p>
+
+        <!-- リスタート -->
+        <button onclick="restartGame()">
+            最初から
+        </button>
+
+    </div>
+
+    <script src="tamago.js"></script>    <!-- JavaScript読み込み -->
+
+
+    <!-- ゲームクリア画面 -->
+    <div id="clearScreen" style="display:none;">
+        <h1>ゲームクリア！</h1>
+
+        <img src="picture/god_dragon.png" id="godDragon">
+
+        <p id="clearMessage"></p>
+
+    </div>
+
+</body>
+</html>
